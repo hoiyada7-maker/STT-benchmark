@@ -11,6 +11,7 @@ _MODULES = {
     "sherpa-zipformer": "stream_engines.sherpa_zipformer",
     "kyutai": "stream_engines.kyutai_stt",
     "voxtral": "stream_engines.voxtral_rt",
+    "whisperlive": "stream_engines.whisperlive",
 }
 
 

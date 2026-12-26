@@ -15,6 +15,7 @@ from .vibevoice_asr import VibeVoiceAsrEngine
 from .notesoop import NotesoopEngine
 from .bark import BarkEngine
 from .lfm3_audio import Lfm3AudioEngine
+from .paraformer import ParaformerEngine
 
 __all__ = [
     "SttEngine",
@@ -32,6 +33,7 @@ __all__ = [
     "NotesoopEngine",
     "BarkEngine",
     "Lfm3AudioEngine",
+    "ParaformerEngine",
 ]
 
 
@@ -52,6 +54,7 @@ def get_engine(name: str, **kwargs) -> SttEngine:
         "notesoop": NotesoopEngine,
         "bark": BarkEngine,
         "lfm3-audio": Lfm3AudioEngine,
+        "paraformer": ParaformerEngine,
     }
     if name not in registry:
         raise KeyError(f"알 수 없는 엔진: {name!r} (가능: {list(registry)})")
