@@ -16,6 +16,8 @@ from .notesoop import NotesoopEngine
 from .bark import BarkEngine
 from .lfm3_audio import Lfm3AudioEngine
 from .paraformer import ParaformerEngine
+from .cohere_transcribe import CohereTranscribeEngine
+from .voxnexus_asr import VoxNexusAsrEngine
 
 __all__ = [
     "SttEngine",
@@ -34,6 +36,8 @@ __all__ = [
     "BarkEngine",
     "Lfm3AudioEngine",
     "ParaformerEngine",
+    "CohereTranscribeEngine",
+    "VoxNexusAsrEngine",
 ]
 
 
@@ -55,6 +59,8 @@ def get_engine(name: str, **kwargs) -> SttEngine:
         "bark": BarkEngine,
         "lfm3-audio": Lfm3AudioEngine,
         "paraformer": ParaformerEngine,
+        "cohere-transcribe": CohereTranscribeEngine,
+        "voxnexus-asr": VoxNexusAsrEngine,
     }
     if name not in registry:
         raise KeyError(f"알 수 없는 엔진: {name!r} (가능: {list(registry)})")

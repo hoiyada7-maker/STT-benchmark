@@ -13,6 +13,8 @@ notesoop(Notesoop-STT-Ko-v1)은 한국어 전용이며 전용 .venv-notesoop 필
 bark(Underdog-Bark-3.0, parakeet-tdt-0.6b-v3 파인튜닝)는 영어 전용이며 전용 .venv-bark 필요.
 lfm3-audio(LiquidAI LFM3-Audio-2B, bf16)는 transformers>=5.20.2 라 전용 .venv-lfm3 필요.
 paraformer(FunASR paraformer-en + fsmn-vad)는 영어 전용이다.
+cohere-transcribe(CohereLabs/cohere-transcribe-2.0)는 transformers>=5.27 라 전용 .venv-cohere-sys 필요.
+voxnexus-asr(VoxNexus-ASR-en-24M, sherpa-onnx CPU)는 영어 전용, sherpa-onnx 가 있는 .venv-voxnexus 필요.
 vibevoice-bitnet 은 VibeASR.cpp(MinGW 빌드, CPU, CLI 호출)로 실행한다 (.temp/VibeASR.cpp).
 --graded 를 주면 엔진·파일별 채점지(md)도 저장한다.
 
@@ -44,7 +46,7 @@ from benchmark.score import measure_transcribe, score_pair
 REPORT_DIR = os.path.join(dataset.DATA_DIR, "reports")
 
 # 한국어를 지원하지 않는 엔진
-NO_KOREAN_ENGINES = {"parakeet", "moonshine", "granite-speech", "bark", "paraformer"}
+NO_KOREAN_ENGINES = {"parakeet", "moonshine", "granite-speech", "bark", "paraformer", "voxnexus-asr"}
 # 한국어 전용 엔진 (영어 실행 시 건너뜀)
 KOREAN_ONLY_ENGINES = {"notesoop"}
 
@@ -196,7 +198,7 @@ def main():
     ap = argparse.ArgumentParser(description="STT 엔진 배치 채점")
     ap.add_argument("--engine", action="append", dest="engines",
                     help="채점할 엔진 (반복 가능). 기본: sensevoice, faster-whisper. "
-                         "가능: sensevoice, sensevoice-gguf, faster-whisper, moss, parakeet, moonshine, qwen3-asr, nemo-asr, granite-speech, vibevoice-asr, notesoop, bark, lfm3-audio, paraformer")
+                         "가능: sensevoice, sensevoice-gguf, faster-whisper, moss, parakeet, moonshine, qwen3-asr, nemo-asr, granite-speech, vibevoice-asr, notesoop, bark, lfm3-audio, paraformer, cohere-transcribe, voxnexus-asr")
     ap.add_argument("--model", default="small",
                     help="faster-whisper 모델 크기(기본: small), qwen3-asr 변형(0.6b/1.7b/1.7b-ko), "
                          "또는 nemo-asr 변형(parakeet-unified/nemotron-speech/nemotron-3.5). 다른 엔진에는 영향 없음")

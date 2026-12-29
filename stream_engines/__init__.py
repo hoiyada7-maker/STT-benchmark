@@ -12,6 +12,7 @@ _MODULES = {
     "kyutai": "stream_engines.kyutai_stt",
     "voxtral": "stream_engines.voxtral_rt",
     "whisperlive": "stream_engines.whisperlive",
+    "voxnexus": "stream_engines.voxnexus_stream",
 }
 
 
